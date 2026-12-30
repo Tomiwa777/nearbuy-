@@ -1,0 +1,2 @@
+const { response, method, requireAdmin, db } = require('./_shared');
+exports.handler=async event=>{if(!method(event,'GET'))return response(405,{status:false,message:'Method not allowed'});if(!requireAdmin(event))return response(401,{status:false,message:'Unauthorized'});try{const s=await db().collection('withdrawalRequests').limit(100).get();return response(200,{status:true,data:s.docs.map(d=>({id:d.id,...d.data()}))})}catch(e){return response(500,{status:false,message:'Unable to list withdrawals.'})}};
